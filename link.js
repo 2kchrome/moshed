@@ -1,2 +1,2 @@
 // Put your download link between the quotes, save, and upload this file again.
-const DOWNLOAD_LINK = "https://ts.buzzheavier.com/d/swraasfurx42?v=ncgOcvaj6T1TFsGwcZriK2T8wSNK9qL0uOerw_aZ02OCloTIkNYXFHaNOQ97uTnFrZw5lFvaC7NRLXEUy5-qfyVdtNQSg8TcYjDn6J2c-8Da4xukWhKKs1WOJU6AmWAuTtElUurf0SY";
+const DOWNLOAD_LINK = "https://ts.buzzheavier.com/d/fhjfw1ssfmie?v=Los2SmRcBo0km3pZ6xFIblJMzVPXGP_oYj3YiBxSjU22lxoJoRRa5rP5meoK-RiCPrArA4pDD3CWBFn1hI-z-LE8BWRJNxTZ-f23RgLyHDQO422juSELvlkPNnyoQcQEBHY";
