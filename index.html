@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MOSHED beta</title>
+<style>
+  html, body { margin: 0; background: #000; color: #ecf0f5; }
+  body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; font-family: Consolas, "Courier New", monospace; }
+  canvas, img { image-rendering: pixelated; }
+  canvas { width: min(420px, 80vw); height: auto; }
+  h1 { margin: 0; line-height: 0; }
+  img { width: min(360px, 72vw); height: auto; }
+  a { margin-top: 8px; padding: 18px 56px; background: #e41e24; border: 3px solid #ff927a; box-shadow: 0 0 28px #e41e2499; color: #fff; font: bold 28px Consolas, "Courier New", monospace; letter-spacing: 4px; text-decoration: none; }
+  a:hover, a:focus-visible { background: #ff2b31; box-shadow: 0 0 44px #e41e24; outline: none; }
+  a:active { transform: translateY(3px); }
+  a.off { background: #1e2230; border-color: #70747c; box-shadow: none; color: #70747c; }
+</style>
+</head>
+<body>
+  <canvas id="head" width="140" height="120" aria-hidden="true"></canvas>
+  <h1><img src="title.png" alt="MOSHED"></h1>
+  <a id="download">DOWNLOAD</a>
+
+  <script src="link.js"></script>
+  <script>
+    const button = document.getElementById("download");
+    const link = typeof DOWNLOAD_LINK === "string" ? DOWNLOAD_LINK.trim() : "";
+    if (link) button.href = link;
+    else { button.textContent = "COMING SOON"; button.className = "off"; }
+
+    // head.png is the game's spinning head: 72 pictures, 14 to a row, 140 x 120 each
+    const pen = document.getElementById("head").getContext("2d");
+    const sheet = new Image();
+    let shown = -1;
+    function spin(time) {
+      const f = Math.floor(time / 1000 * 24) % 72;
+      if (f !== shown) {
+        shown = f;
+        pen.clearRect(0, 0, 140, 120);
+        pen.drawImage(sheet, f % 14 * 140, Math.floor(f / 14) * 120, 140, 120, 0, 0, 140, 120);
+      }
+      requestAnimationFrame(spin);
+    }
+    sheet.onload = () => requestAnimationFrame(spin);
+    sheet.src = "head.png";
+  </script>
+</body>
+</html>
